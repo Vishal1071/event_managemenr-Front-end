@@ -14,7 +14,7 @@ import Cricket from './User-pages/Event/Cricket'
 import About from './User-pages/About/About'
 import Contact from './User-pages/Contact/Contact'
 import Gallery from './User-pages/Gallery/Gallery'
-import { UserRoute } from "./Context/AuthContext.jsx";
+// import { UserRoute } from "./Context/AuthContext.jsx";
 
 //Admin pages
 import UserList from "./Admin-pages/UserLIst/UserList";
@@ -30,7 +30,7 @@ import Signin from './User-pages/Login/Signin'
 import SignUp from './User-pages/Login/SignUp'
 
 //Layout's
-import UserLayout from './User-pages/UserLayout/UserLayout'
+import UserLayout from './User-pages/UserLayout/UserLayout';
 import AdminLayout from "./Admin-pages/Admin/AdminLayout";
 
 function App() {
@@ -40,7 +40,8 @@ function App() {
 
       {/* User Routes */}
       <Routes>
-        <Route path="/" element={<UserRoute> <UserLayout /> </UserRoute>}>
+        {/* <Route path="/" element={<UserRoute> <UserLayout /> </UserRoute>}> */}
+         <Route path="/" element={ <UserLayout /> }>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="events/wedding" element={<Wedding />} />

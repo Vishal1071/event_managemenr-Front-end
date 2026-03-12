@@ -59,12 +59,12 @@ export const AdminRoute = ({ children }) => {
   return children;
 };
 
-export const UserRoute = ({ children }) => {
-  const { user, loading } = useAuth();
-  if (loading) return null;
+// export const UserRoute = ({ children }) => {
+//   const { user, loading } = useAuth();
+//   if (loading) return null;
 
-  if (!user) return <Navigate to="/signin" />;
-  if (user.role !== "user") return <Navigate to="/not-authorized" />;
+//   if (!user) return <Navigate to="/signin" />;
+//   if (user.role !== "user") return <Navigate to="/not-authorized" />;
 
-  return children;
-};
+//   return children;
+// };
