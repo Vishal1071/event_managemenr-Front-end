@@ -1,5 +1,6 @@
 import React from 'react'
 import './Event.css'
+import CategoryEvents from './CategoryEvents'
 function Birthday() {
   return (
     <>
@@ -31,6 +32,8 @@ function Birthday() {
           <button>Know More</button>
         </div>
       </div>
+
+      <CategoryEvents category="birthday" heading="Upcoming Birthday Events" />
     </div>
     </>
   )

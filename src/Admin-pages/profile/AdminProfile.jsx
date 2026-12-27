@@ -71,7 +71,7 @@ function AdminProfile() {
       }
 
       const response = await axios.put(
-        `https://event-management-backend-5xoa.onrender.com/api/user/updateUser/${user._id}`,
+        `http://localhost:5050/api/user/updateUser/${user._id}`,
         payload,
         {
           headers: {
@@ -80,28 +80,33 @@ function AdminProfile() {
         }
       );
 
+      let updatedAvatar = user.avatar;
       if (selectedPic) {
         const fd = new FormData();
         fd.append("avatar", selectedPic);
 
         const uploadRes = await axios.put(
-          `https://event-management-backend-5xoa.onrender.com/api/user/uploadProfilePic`,
+          `http://localhost:5050/api/user/uploadProfilePic`,
           fd,
           {
             headers: {
               Authorization: `Bearer ${token}`,
-              "Content-Type": "multipart/form-data",
             }
           }
         );
 
-        setUser((prev) => ({
-          ...prev,
-          ...response.data.user,
-          avatar: uploadRes.data.avatar
-        }));
+        updatedAvatar = uploadRes.data.avatar;
+        setSelectedPic(null);
       }
-      
+
+      const updatedUser = {
+        ...user,
+        ...response.data.user,
+        avatar: updatedAvatar,
+      };
+      setUser(updatedUser);
+      localStorage.setItem("user", JSON.stringify(updatedUser));
+
       alert("Profile updated successfully");
 
 

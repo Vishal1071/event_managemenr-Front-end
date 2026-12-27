@@ -35,7 +35,7 @@ function SignUp() {
     };
 
     try {
-      const res = await axios.post("https://event-management-backend-5xoa.onrender.com/api/user/register", payload);
+      const res = await axios.post("http://localhost:5050/api/user/register", payload);
       setMessage(res.data.message);
       setFormData({
         fullname: "",
@@ -56,6 +56,9 @@ function SignUp() {
     <div className="signup-container">
       <form className="signup-form" onSubmit={handleSubmit}>
         <h2>Sign Up</h2>
+        {message && (
+          <p style={{ color: "#b02a37", fontSize: "14px", marginBottom: "8px" }}>{message}</p>
+        )}
 
         <input
           type="text"

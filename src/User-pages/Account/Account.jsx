@@ -65,7 +65,7 @@ function Account() {
                 picForm.append("avatar", selectedFile);
 
                 const picRes = await axios.put(
-                    `https://event-management-backend-5xoa.onrender.com/api/user/uploadProfilePic`,
+                    `http://localhost:5050/api/user/uploadProfilePic`,
                     picForm,
                     {
                         headers: {
@@ -80,14 +80,14 @@ function Account() {
                 // update user instantly and persist
                 setUser(prev => {
                     const updated = { ...prev, avatar: newAvatar };
-                    try { localStorage.setItem("user", JSON.stringify(updated)); } catch {}
+                    try { localStorage.setItem("user", JSON.stringify(updated)); } catch (err) { console.warn("Storage unavailable:", err); }
                     return updated;
                 });
             }
 
             // 2️⃣ Update name, email, phone, etc.
             const res = await axios.put(
-                `https://event-management-backend-5xoa.onrender.com/api/user/updateUser/${user._id}`,
+                `http://localhost:5050/api/user/updateUser/${user._id}`,
                 { ...formData },
                 {
                     headers: {
@@ -106,7 +106,7 @@ function Account() {
                     ...res.data.user,
                     avatar: newAvatar || prev.avatar,
                 };
-                try { localStorage.setItem("user", JSON.stringify(updated)); } catch {}
+                try { localStorage.setItem("user", JSON.stringify(updated)); } catch (err) { console.warn("Storage unavailable:", err); }
                 return updated;
             });
 

@@ -20,15 +20,16 @@ export const AuthProvider = ({ children }) => {
 
       // Fetch FULL user securely from backend (role MUST come from backend)
       try {
-        const res = await axios.get("https://event-management-backend-5xoa.onrender.com/api/user/profile");
+        const res = await axios.get("http://localhost:5050/api/user/profile");
         if (res?.data?.user) {
           setUser(res.data.user);
           localStorage.setItem("user", JSON.stringify(res.data.user));
         }
-      } catch (err) {
+      } catch {
         console.log("Profile load failed");
         localStorage.removeItem("accessToken");
         localStorage.removeItem("user");
+        delete axios.defaults.headers.common["Authorization"];
         setUser(null);
       }
 
@@ -45,26 +46,25 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext);
-
 
 // PROTECTED ROUTES
 export const AdminRoute = ({ children }) => {
   const { user, loading } = useAuth();
   if (loading) return null; // prevents wrong redirect
 
-  if (!user) return <Navigate to="/signin" />;
-  if (user.role !== "admin") return <Navigate to="/not-authorized" />;
+  if (!user) return <Navigate to="/signin" replace />;
+  if (user.role !== "admin") return <Navigate to="/not-authorized" replace />;
 
   return children;
 };
 
-// export const UserRoute = ({ children }) => {
-//   const { user, loading } = useAuth();
-//   if (loading) return null;
+export const ProtectedRoute = ({ children }) => {
+  const { user, loading } = useAuth();
+  if (loading) return null;
 
-//   if (!user) return <Navigate to="/signin" />;
-//   if (user.role !== "user") return <Navigate to="/not-authorized" />;
+  if (!user) return <Navigate to="/signin" replace />;
 
-//   return children;
-// };
+  return children;
+};

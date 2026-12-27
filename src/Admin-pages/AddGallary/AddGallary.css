@@ -1,13 +1,34 @@
+.gallery-admin-page {
+  padding: 20px 20px 40px;
+}
 
-.post-event-Gallary{
+.post-event-Gallary {
   max-width: 500px;
-  margin: 20px auto;
+  margin: 20px auto 30px;
   background: #fff;
   padding: 20px;
   border-radius: 8px;
-  box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
-  position: relative;
-  top: 3rem;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-status {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.gallery-status-success {
+  background: #e6f6ec;
+  color: #1a6b38;
+  border: 1px solid #a9dfc0;
+}
+
+.gallery-status-error {
+  background: #fdecec;
+  color: #9e2323;
+  border: 1px solid #f2b4b4;
 }
 
 .select-category {
@@ -16,7 +37,6 @@
   flex-direction: column;
 }
 
-/* Label */
 .select-category label {
   font-size: 14px;
   font-weight: 600;
@@ -24,7 +44,6 @@
   color: #333;
 }
 
-/* Dropdown */
 .select-category select {
   width: 100%;
   padding: 10px 12px;
@@ -37,25 +56,174 @@
   cursor: pointer;
 }
 
-/* On hover */
 .select-category select:hover {
   border-color: #888;
 }
 
-/* On focus */
 .select-category select:focus {
-  border-color: #007bff;   /* Bootstrap blue */
+  border-color: #007bff;
   box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
   outline: none;
 }
 
-/* Options */
 .select-category option {
   padding: 8px;
   font-size: 14px;
 }
 
-/* Placeholder (-- select --) */
 .select-category option[value=""] {
   color: #999;
+}
+
+.gallery-form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.gallery-cancel-btn {
+  padding: 12px 18px;
+  background: #6c757d;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.gallery-cancel-btn:hover {
+  background: #545b62;
+}
+
+/* Admin Gallery List */
+.admin-gallery-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.admin-gallery-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-gallery-header h4 {
+  margin: 0;
+  color: #212529;
+}
+
+.admin-gallery-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gallery-tab {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.gallery-tab.active {
+  background: #2d8cff;
+  color: #fff;
+  border-color: #2d8cff;
+}
+
+.admin-gallery-message {
+  text-align: center;
+  color: #666;
+  padding: 24px 0;
+  margin: 0;
+}
+
+.admin-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.admin-gallery-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-gallery-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.admin-gallery-info {
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.admin-gallery-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+
+.admin-gallery-badge {
+  padding: 2px 9px;
+  border-radius: 12px;
+  background: #e7f1ff;
+  color: #1d5dbf;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.admin-gallery-actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.admin-gallery-edit,
+.admin-gallery-delete {
+  flex: 1;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.admin-gallery-edit {
+  background: #2d8cff;
+}
+
+.admin-gallery-edit:hover {
+  background: #006ae6;
+}
+
+.admin-gallery-delete {
+  background: #dc3545;
+}
+
+.admin-gallery-delete:hover {
+  background: #b02a37;
 }

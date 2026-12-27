@@ -1,57 +1,54 @@
 import './UserList.css'
 import axios from "axios"
-import { useState, useEffect, use } from 'react';
-
+import { useCallback, useEffect, useState } from 'react';
 
 function UserList() {
+    const [users, setUsers] = useState([]);
+    const [error, setError] = useState("");
 
-    const [users, setUsers]= useState([]);
-
-    
-    const fechUsers = async() =>{
+    const fechUsers = useCallback(async () => {
         try {
-
-             const token = localStorage.getItem("accessToken");
+            const token = localStorage.getItem("accessToken");
             if (!token) {
-                console.error("No token found");
+                setError("No token found. Please sign in as admin.");
                 return;
             }
 
-            const res = await axios.get("https://event-management-backend-5xoa.onrender.com/api/user/getAllUser",
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                });
-            // console.log(res.data.data);
-            const onlyUser = res.data.data.filter((user) => user.role === "user"); 
+            setError("");
+            const res = await axios.get("http://localhost:5050/api/user/getAllUser", {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
+            const onlyUser = (res.data?.data || []).filter((user) => user.role === "user");
             setUsers(onlyUser);
-
-        } catch (error) {
-            console.error("Error feching users", error);
+        } catch (err) {
+            console.error("Error feching users", err);
+            setError(err.response?.data?.message || "Failed to load users.");
         }
-    }
+    }, []);
 
-    useEffect(()=>{
+    useEffect(() => {
         fechUsers();
-    }, [users]);
+    }, [fechUsers]);
 
-    const handleDelete = async(id) =>{
+    const handleDelete = async (id) => {
         const confirmDelete = window.confirm("Are you sure you want to delete this user?");
-        if(!confirmDelete) return;
+        if (!confirmDelete) return;
 
         try {
             const token = localStorage.getItem("accessToken");
 
-            await axios.delete(`http://localhost:8080/api/user/deleteUser/${id}`,
-                { headers: { Authorization: `Bearer ${token}`} }
-            );
+            await axios.delete(`http://localhost:5050/api/user/deleteUser/${id}`, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
             alert("User deleted successfully ✅");
             fechUsers();
-        } catch (error) {
-            console.error("Error feching users", error);
+        } catch (err) {
+            console.error("Error deleting user", err);
+            alert(err.response?.data?.message || "Failed to delete user.");
         }
-    }
+    };
 
     return (
         <>
@@ -81,38 +78,42 @@ function UserList() {
                 </div>
 
                 <div className="user-list">
-                    {users.map((user, index) => {
-                        return (
-                            <div key={index} className="user-info">
-                                <div className="no solid">
-                                    <p>{index + 1}</p>
-                                </div>
-                                <div className="Profile NO solid">
-                                    <img src={"/proPic.jpg"} alt={user.name} width={"45rem"} />
-                                </div>
-                                <div className="Name NAEM solid">
-                                    <p>{user.name}</p>
-                                </div>
-                                <div className="Email NAEM solid">
-                                    <p>{user.email}</p>
-                                </div>
-                                <div className="Gender no solid">
-                                    <p>{user.gender}</p>
-                                </div>
-                                <div className="Pnumber NO solid">
-                                    <p>{user.phone}</p>
-                                </div>
-                                <div className="Action NO solid">
-                                    <button onClick={()=>handleDelete(user._id)}>Delete</button>
-                                </div>
+                    {error && (
+                        <p style={{ textAlign: "center", color: "#b02a37", padding: "12px" }}>{error}</p>
+                    )}
+                    {users.map((user, index) => (
+                        <div key={user._id || index} className="user-info">
+                            <div className="no solid">
+                                <p>{index + 1}</p>
                             </div>
-                        );
-                    })}
+                            <div className="Profile NO solid">
+                                <img
+                                    src={user.avatar?.url || "/proPic.jpg"}
+                                    alt={user.name}
+                                    width={"45rem"}
+                                />
+                            </div>
+                            <div className="Name NAEM solid">
+                                <p>{user.name}</p>
+                            </div>
+                            <div className="Email NAEM solid">
+                                <p>{user.email}</p>
+                            </div>
+                            <div className="Gender no solid">
+                                <p>{user.gender}</p>
+                            </div>
+                            <div className="Pnumber NO solid">
+                                <p>{user.phone}</p>
+                            </div>
+                            <div className="Action NO solid">
+                                <button onClick={() => handleDelete(user._id)}>Delete</button>
+                            </div>
+                        </div>
+                    ))}
                 </div>
-
             </div>
         </>
-    )
+    );
 }
 
-export default UserList
+export default UserList;

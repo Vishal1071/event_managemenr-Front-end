@@ -1,0 +1,144 @@
+.admin-bookings-page {
+  padding: 20px 20px 40px;
+}
+
+.admin-booking-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.booking-stat-card {
+  background: #fff;
+  padding: 18px 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.stat-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #666;
+  font-weight: 600;
+}
+
+.booking-stat-card h3 {
+  margin: 0;
+  color: #001952;
+  font-size: 1.7rem;
+}
+
+.admin-bookings-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.admin-bookings-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-bookings-toolbar h4 {
+  margin: 0;
+  color: #212529;
+}
+
+.admin-bookings-search {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  min-width: 260px;
+  font-size: 14px;
+}
+
+.admin-bookings-message {
+  text-align: center;
+  padding: 24px 0;
+  color: #666;
+  margin: 0;
+}
+
+.admin-bookings-error {
+  color: #b02a37;
+}
+
+.admin-bookings-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 820px;
+}
+
+.admin-bookings-table th,
+.admin-bookings-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.admin-bookings-table th {
+  background: #f3f4f6;
+  color: #333;
+  font-weight: 600;
+}
+
+.bk-ref {
+  margin: 0;
+  font-weight: 600;
+  font-family: monospace;
+  color: #001952;
+  font-size: 13px;
+}
+
+.bk-main {
+  margin: 0;
+  font-weight: 600;
+  color: #222;
+}
+
+.bk-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.bk-cap {
+  text-transform: capitalize;
+}
+
+.bk-event-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bk-event-thumb {
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.bk-status-paid {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: #e6f6ec;
+  color: #1a6b38;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}

@@ -15,7 +15,7 @@ function Contact() {
         e.preventDefault();
 
         try {
-            const res = await axios.post("https://event-management-backend-5xoa.onrender.com/api/user/contact", user);
+            const res = await axios.post("http://localhost:5050/api/user/contact", user);
             alert("📩 detail sended successfully!!");
             console.log(`countact data:`,res.data);
 
@@ -26,7 +26,9 @@ function Contact() {
                 messege: "",
             })
         } catch (error) {
-            console.error(error.response?.data?.message || "Error in submiting contact");
+            const msg = error.response?.data?.message || "Error in submiting contact";
+            console.error(msg);
+            alert(msg);
         }
     }
 

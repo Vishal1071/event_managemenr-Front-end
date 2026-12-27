@@ -1,91 +1,53 @@
 import './Event.css'
-import { useNavigate } from "react-router-dom"
-
-export const events = [
-        {
-            id: 1,
-            title: "INDIAN PREMIER LEAGUE",
-            date: "2025-03-15",
-            endDate:"2025-04-25",
-            startTime: "07:30 PM",
-            endTime:  "10:20 PM",
-            location: "Motera Stadium Ahmedabad",
-            price: 2499,
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRBeZQsBFt_fxaMYN6ktKFG9psYkD1jVXgsw&s",
-        },
-        {
-            id: 2,
-            title: "WOMEN PREMIER LEAGUE",
-            date: "2025-02-22",
-            endDate:"2025-04-25",
-            startTime: "07:30 PM",
-            endTime:  "10:20 PM",
-            location: "Wankhade Cricket Stadium, Mumbai",
-            price: 599,
-            img: "https://onecricketnews.akamaized.net/parth-editor/oc-dashboard/news-images-prod/1708508747499_Untitleddesign(26).jpg?type=mq",
-        },
-        {
-            id: 3,
-            title: "GOKULDHAM PREMIER LEAGUE",
-            date: "2024-10-10",
-            endDate:"2025-04-25",
-            startTime: "07:30 PM",
-            endTime:  "10:20 PM",
-            location: "GokulDham Society Mumbai",
-            price: 200,
-            img: "https://i.ytimg.com/vi/WbN9T92P4Is/maxresdefault.jpg",
-        },
-        {
-            id: 4,
-            title: "CRICKET GROUND",
-            date: "2024-12-02",
-            endDate:"2025-04-25",
-            startTime: "07:30 PM",
-            endTime:  "10:20 PM",
-            location: "Ahmedabad",
-            price: 5000,
-            img: "https://www.keithprowse.co.uk//www.keithprowse.co.uk/-/media/blog/2025/february/lords-in-the-spotlight/1440x600---lords-in-the-spotlight-min.png",
-        },
-        {
-            id: 5,
-            title: "WORLD CUP FINAL",
-            date: "2025-11-20",
-            endDate:"2025-04-25",
-            startTime: "07:30 PM",
-            endTime:  "10:20 PM",
-            location: "Eden Gardens, Kolkata",
-            price: 7999,
-            img: "https://bsmedia.business-standard.com/_media/bs/img/article/2023-11/21/full/1700547647-0871.jpg",
-        },
-    ]
+import CategoryEvents from './CategoryEvents'
 
 function Cricket() {
-    const navigate = useNavigate();
     return (
-        <><div className='wedding'>
-        <div className="wedding-img">
-        <img src="https://gujaratcricketassociation.com/wp-content/uploads/2021/01/motera-stadium.jpg" alt="" width={"100%"} height={"700rem"} />
+        <div className='wedding'>
+            <div className="wedding-img">
+                <img
+                    src="https://gujaratcricketassociation.com/wp-content/uploads/2021/01/motera-stadium.jpg"
+                    alt="Cricket Stadium"
+                    width={"100%"}
+                    height={"700rem"}
+                />
+            </div>
+
+            <div className="wediing-text">
+                <h2>FEW WORDS ABOUT</h2>
+                <div className="wed-im">
+                    <h1>Cricket Event Planner</h1>
+                </div>
+
+                <h1 className='h1'>_________________</h1>
+                <div className="wedd-text">
+                    <p><b>Your Trusted Cricket Tournament & Match Management Partner</b></p><br />
+                    <p>Cricket is more than a sport — it brings communities, fans, and teams together with unmatched energy and excitement. From thrilling local box-cricket leagues and corporate tournaments to grand stadium matches, every detail counts toward delivering an unforgettable game day experience.</p><br />
+                    <p>At HARMONI Event Management, we handle complete end-to-end cricket event planning including venue and pitch coordination, team scheduling, live score displays, sound systems, commentary setup, seating arrangements, hospitality, and crowd management.</p><br />
+                    <p>Whether you are organizing a corporate cup, society premier league, or public championship match, our experienced crew ensures seamless execution from the toss to the trophy presentation.</p>
+                </div>
+
+                <button>Organize a Cricket Event</button>
+            </div>
+
+            <div className="bachelor-party">
+                <div className="bachelor-img ing">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRBeZQsBFt_fxaMYN6ktKFG9psYkD1jVXgsw&s"
+                        width={"80%"}
+                        alt="Cricket Tournament"
+                    />
+                </div>
+
+                <div className="bachelor-text">
+                    <h1>Tournaments & Leagues</h1>
+                    <p>From knockout weekends to full-season premier leagues, we manage registrations, match fixtures, umpiring coordination, sponsor branding, and prize ceremonies so players and spectators enjoy every over.</p>
+                    <button>Know More</button>
+                </div>
+            </div>
+
+            <CategoryEvents category="cricket" heading="Upcoming Cricket Events" />
         </div>
-            <div className="events-containar">
-                {events.map((event) => (
-                    <div key={event.id} className='event-card'>
-                        <img src={event.img} alt={event.title} className="event-img" />
-                        <div className="event-content">
-                            <p className="event-date">{event.date}</p>
-                            <h3 className="event-title">{event.title}</h3>
-                            <p className="event-location">
-                                <b>Location:</b> {event.location}
-                            </p>
-                            <p className="event-price">
-                                <b>Rs.</b> {event.price}
-                            </p>
-                            <button onClick={()=>navigate(`/events/cricket/details/${event.id}`)} className="event-btn">Book Ticket →</button>
-                        </div>
-                    </div>
-                ))}
-            </div>
-            </div>
-        </>
     )
 }
 

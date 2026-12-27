@@ -14,7 +14,7 @@ function Signin() {
     e.preventDefault();
    
     try {
-      const res = await axios.post("https://event-management-backend-5xoa.onrender.com/api/user/login",{
+      const res = await axios.post("http://localhost:5050/api/user/login",{
         email,
         password,
       });
@@ -35,7 +35,7 @@ function Signin() {
       else navigate("/");
 
     } catch (error) {
-      alert(error.res?.data?.message || "Login failed ❌" )
+      alert(error.response?.data?.message || "Login failed ❌" )
     }
   };
 

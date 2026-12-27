@@ -409,3 +409,228 @@
     height: 200px;
   }
 }
+
+/* Dynamic category event list section */
+.category-events-section {
+  clear: both;
+  padding: 40px 20px;
+  background-color: #f8f9fa;
+}
+
+.category-events-heading {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #001952;
+  font-size: 2rem;
+}
+
+.category-events-message {
+  text-align: center;
+  color: #555;
+  padding: 20px 0;
+  font-size: 1rem;
+}
+
+.category-events-error {
+  color: #b02a37;
+}
+
+.event-detail-actions {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.event-detail-category {
+  text-transform: capitalize;
+}
+
+.events-details .event-banner {
+  width: 100%;
+  max-height: 450px;
+}
+
+/* Booking & Payment Modal */
+.booking-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 16px;
+}
+
+.booking-modal {
+  background: #fff;
+  color: #212529;
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.booking-modal-title {
+  margin: 0 0 14px;
+  text-align: center;
+  color: #001952;
+}
+
+.booking-modal-subtitle {
+  text-align: center;
+  color: #444;
+  margin-bottom: 18px;
+}
+
+.booking-summary-box {
+  background: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.booking-summary-box p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.booking-qty-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.booking-qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.booking-qty-controls button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ccc;
+  background: #f1f3f5;
+  border-radius: 6px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.booking-qty-controls input {
+  width: 60px;
+  text-align: center;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.booking-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  padding: 12px 0;
+  border-top: 1px solid #e5e7eb;
+  margin-bottom: 14px;
+  color: #001952;
+}
+
+.booking-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.booking-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.booking-btn-primary {
+  background: #007bff;
+  color: #fff;
+}
+
+.booking-btn-primary:hover {
+  background: #0056b3;
+}
+
+.booking-btn-secondary {
+  background: #e9ecef;
+  color: #333;
+}
+
+.booking-btn-secondary:hover {
+  background: #d6dbe0;
+}
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.payment-opt-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.payment-opt-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.payment-opt-paid {
+  background: #198754;
+}
+
+.payment-opt-open {
+  background: #fd7e14;
+}
+
+.payment-opt-failed {
+  background: #dc3545;
+}
+
+.booking-result {
+  text-align: center;
+}
+
+.booking-result-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.booking-icon-success {
+  background: #198754;
+}
+
+.booking-icon-fail {
+  background: #dc3545;
+}

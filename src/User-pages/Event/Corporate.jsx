@@ -1,5 +1,6 @@
 import React from 'react'
 import './Event.css'
+import CategoryEvents from './CategoryEvents'
 
 function Corporate() {
     return (
@@ -19,7 +20,7 @@ function Corporate() {
 
                     <h1 className='h1'>_________________</h1>
                     <div className="wedd-text">
-                        <p><b>Ensuring a Complete Corporate Event Management​</b></p><br />
+                        <p><b>Ensuring a Complete Corporate Event Management</b></p><br />
 
                         <p>Corporate events are an essential part of a business and organizing regular events like Conferences, Seminars, Annual Award functions, Team Building activities etc is necessary to fill your employees and guests with excitement and enthusiasm.</p><br />
 
@@ -43,6 +44,8 @@ function Corporate() {
                         <button>Know More</button>
                     </div>
                 </div>
+
+                <CategoryEvents category="corporate" heading="Upcoming Corporate Events" />
             </div>
         </>
     )

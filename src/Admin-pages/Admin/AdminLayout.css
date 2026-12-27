@@ -13,8 +13,12 @@ body{
   float: left;
   z-index: 1030;
 }
-.admin-navbarrr{
-  height: 9vh;
+.admin-navbar .navbar {
+  padding: 0;
+}
+.admin-navbarrr {
+  height: 72px;
+  padding: 0 16px;
 }
 
 .admin-search-form {
@@ -62,14 +66,14 @@ body{
   
 
 /* Main content area */
-.admin-main{
-  margin-left: 252.5px; 
-    flex: 1;
-
-  margin-top: 68.8px;   
+.admin-main {
+  margin-left: 20%;
+  flex: 1;
+  min-width: 0;
+  margin-top: 72px;
   background: #f8f9fa;
   color: #212529;
-  min-height: calc(100vh - 56px);
+  min-height: calc(100vh - 72px);
 }
 
 .admin-layout {

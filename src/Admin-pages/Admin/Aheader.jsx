@@ -3,7 +3,7 @@ import { PiUserListFill } from "react-icons/pi";
 import axios from 'axios';
 import { BsPostcardHeartFill } from "react-icons/bs";
 import { BiCategory } from "react-icons/bi";
-import { MdOutlineContactPhone } from "react-icons/md";
+import { MdOutlineContactPhone, MdEventAvailable } from "react-icons/md";
 import { IoLogOutOutline } from "react-icons/io5";
 import { NavLink , Link, useNavigate} from "react-router-dom";
 import { useAuth } from '../../Context/AuthContext';
@@ -11,14 +11,16 @@ import { useAuth } from '../../Context/AuthContext';
 
 function Aheader() {
 
-  const { user } = useAuth();
+  const { user, setUser } = useAuth();
   const navigate = useNavigate();
 
-  const handlelogout = () =>{
+  const handlelogout = () => {
     localStorage.removeItem("accessToken");
+    localStorage.removeItem("user");
     delete axios.defaults.headers.common["Authorization"];
+    setUser(null);
     navigate("/signin");
-  }
+  };
 
   return (
     <>
@@ -127,6 +129,17 @@ function Aheader() {
                 }
               >
                 <PiUserListFill /> Contact List
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink
+                to="/admin/bookings"
+                className={({ isActive }) =>
+                  isActive ? "nav-link active" : "nav-link"
+                }
+              >
+                <MdEventAvailable /> Bookings
               </NavLink>
             </li>
           </ul>

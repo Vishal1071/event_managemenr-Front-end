@@ -1,4 +1,4 @@
-import React from 'react'
+import { Link } from 'react-router-dom'
 
 function Footer() {
   return (
@@ -7,9 +7,9 @@ function Footer() {
       <div className="footer-container">
         <p>© {new Date().getFullYear()} Event Management. All rights reserved.</p>
         <div className="footer-links">
-          <a href="/about">About</a>
-          <a href="/contact">Contact</a>
-          <a href="/gallery">Gallery</a>
+          <Link to="/about">About</Link>
+          <Link to="/contact">Contact</Link>
+          <Link to="/gallery">Gallery</Link>
         </div>
       </div>
     </footer>

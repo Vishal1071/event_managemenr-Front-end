@@ -1,5 +1,6 @@
 import React from 'react'
 import './Event.css'
+import CategoryEvents from './CategoryEvents'
 
 function Wedding() {
   return (
@@ -20,7 +21,7 @@ function Wedding() {
 
         <h1 className='h1'>_________________</h1>
         <div className="wedd-text">
-          <p><b>Your Reliable Marriage Event Management Partner​</b></p><br />
+          <p><b>Your Reliable Marriage Event Management Partner</b></p><br />
           <p>Marriage is a lifetime ritual to celebrate. Word “Shubh” means auspicious, bright, good, happy, propitious, golden and much more. “Vivah” indicates the attachments of not only two people, but two families, two cultures and life commitment of togetherness. Putting both together, a marriage event is not just an occasion, it is a festival for the families.</p><br />
           <p>At ARTCORE Event, we specialize in comprehensive wedding planning and event management services across Rajasthan. As a trusted Destination Wedding Planner in Rajasthan, we take care of every detail for your special day—from intimate ring ceremonies and lively bachelor parties to vibrant Sangeet Sandhya nights and grand wedding functions. Whether you're planning your dream destination wedding in Jaipur, Udaipur, Jodhpur, Pushkar, or Mount Abu, our expert team ensures a seamless and memorable celebration.</p><br />
           <p>While doing marriage events we suggest a location, understand the weather, local culture of both families and come up with a design and creative thoughts that make marriage a memorable moment. </p>
@@ -53,6 +54,8 @@ function Wedding() {
           <img src="https://artcoreevent.com/wp-content/uploads/2025/07/Ring-Ceremony.png" width={"80%"} alt="" />
         </div>
       </div>
+
+      <CategoryEvents category="wedding" heading="Upcoming Wedding Events" />
     </div>
   )
 }
