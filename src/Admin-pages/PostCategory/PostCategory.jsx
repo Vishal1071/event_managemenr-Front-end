@@ -1,9 +1,9 @@
 import './PostCategory.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import axios from 'axios';
+import api from '../../config/api';
 import { MdDeleteForever, MdEdit } from "react-icons/md";
 
-const API_BASE = "http://localhost:5050/api/category";
+const API_BASE = "/api/category";
 
 const INITIAL_FORM = {
   name: "",
@@ -31,7 +31,7 @@ function PostCategory() {
 
     try {
       setLoading(true);
-      const res = await axios.get(`${API_BASE}/getAll`, {
+      const res = await api.get(`${API_BASE}/getAll`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setCategories(res.data?.data || []);
@@ -86,10 +86,10 @@ function PostCategory() {
       setSubmitting(true);
       const isEditing = Boolean(editingId);
       const res = isEditing
-        ? await axios.put(`${API_BASE}/update/${editingId}`, fd, {
+        ? await api.put(`${API_BASE}/update/${editingId}`, fd, {
             headers: { Authorization: `Bearer ${token}` },
           })
-        : await axios.post(`${API_BASE}/create`, fd, {
+        : await api.post(`${API_BASE}/create`, fd, {
             headers: { Authorization: `Bearer ${token}` },
           });
 
@@ -140,7 +140,7 @@ function PostCategory() {
     }
 
     try {
-      await axios.delete(`${API_BASE}/delete/${id}`, {
+      await api.delete(`${API_BASE}/delete/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setStatus({ type: "success", message: "Category deleted successfully." });

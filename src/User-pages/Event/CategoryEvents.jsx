@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../../config/api";
 import "./Event.css";
 
 function CategoryEvents({ category, heading }) {
@@ -16,7 +16,7 @@ function CategoryEvents({ category, heading }) {
       try {
         setLoading(true);
         setError("");
-        const res = await axios.get("http://localhost:5050/api/event/public", {
+        const res = await api.get("/api/event/public", {
           params: { category },
         });
         if (active) {

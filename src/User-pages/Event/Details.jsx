@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import axios from 'axios'
+import api from '../../config/api'
 import { useAuth } from '../../Context/AuthContext'
 import './Event.css'
 
@@ -26,7 +26,7 @@ function Details() {
       try {
         setLoading(true);
         setError("");
-        const res = await axios.get(`http://localhost:5050/api/event/public/${id}`);
+        const res = await api.get(`/api/event/public/${id}`);
         if (active) {
           setEvent(res.data?.data || null);
         }
@@ -76,8 +76,8 @@ function Details() {
 
     try {
       setProcessing(true);
-      const res = await axios.post(
-        "http://localhost:5050/api/booking/create",
+      const res = await api.post(
+        "/api/booking/create",
         {
           eventId: event._id,
           quantity,

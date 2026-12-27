@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../../config/api";
 import { NavLink, useNavigate } from "react-router-dom";
 import "./Login.css";
 
@@ -35,7 +35,7 @@ function SignUp() {
     };
 
     try {
-      const res = await axios.post("http://localhost:5050/api/user/register", payload);
+      const res = await api.post("/api/user/register", payload);
       setMessage(res.data.message);
       setFormData({
         fullname: "",

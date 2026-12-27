@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import './Gallery.css';
-import axios from 'axios';
+import api from '../../config/api';
 
 const Gallery = () => {
   const [activeTab, setActiveTab] = useState("all");
@@ -17,8 +17,8 @@ const Gallery = () => {
         setLoading(true);
         setError("");
         const [galleryRes, categoryRes] = await Promise.all([
-          axios.get("http://localhost:5050/api/gallery/getGalleries"),
-          axios.get("http://localhost:5050/api/category/public"),
+          api.get("/api/gallery/getGalleries"),
+          api.get("/api/category/public"),
         ]);
         if (active) {
           setGalleryData(galleryRes.data?.data || []);

@@ -1,6 +1,6 @@
 import './ContactList.css';
 import { useEffect, useState } from 'react';
-import axios from "axios";
+import api from "../../config/api";
 
 function ContactList() {
   const [contact, setContact] = useState([]);
@@ -8,7 +8,7 @@ function ContactList() {
   const getAllContact = async () => {
     try {
       const token = localStorage.getItem("accessToken");
-      const res = await axios.get("http://localhost:5050/api/user/getAllContact", {
+      const res = await api.get("/api/user/getAllContact", {
         headers: { Authorization: `Bearer ${token}` },
       });
       setContact(res.data?.data || []);

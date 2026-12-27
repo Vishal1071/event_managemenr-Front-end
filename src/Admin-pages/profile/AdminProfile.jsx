@@ -3,7 +3,7 @@ import './AdminProfile.css'
 import { useAuth } from '../../Context/AuthContext';
 import { MdAddAPhoto } from "react-icons/md";
 import { useEffect } from 'react';
-import axios from 'axios';
+import api from '../../config/api';
 
 function AdminProfile() {
 
@@ -70,8 +70,8 @@ function AdminProfile() {
         payload.password = formData.newPassword;
       }
 
-      const response = await axios.put(
-        `http://localhost:5050/api/user/updateUser/${user._id}`,
+      const response = await api.put(
+        `/api/user/updateUser/${user._id}`,
         payload,
         {
           headers: {
@@ -85,8 +85,8 @@ function AdminProfile() {
         const fd = new FormData();
         fd.append("avatar", selectedPic);
 
-        const uploadRes = await axios.put(
-          `http://localhost:5050/api/user/uploadProfilePic`,
+        const uploadRes = await api.put(
+          `/api/user/uploadProfilePic`,
           fd,
           {
             headers: {

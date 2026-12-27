@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./Account.css";
-import axios from "axios";
+import api from "../../config/api";
 import { useAuth } from '../../Context/AuthContext';
 import { MdAddAPhoto } from "react-icons/md";
 
@@ -64,13 +64,12 @@ function Account() {
                 const picForm = new FormData();
                 picForm.append("avatar", selectedFile);
 
-                const picRes = await axios.put(
-                    `http://localhost:5050/api/user/uploadProfilePic`,
+                const picRes = await api.put(
+                    "/api/user/uploadProfilePic",
                     picForm,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`,
-                            "Content-Type": "multipart/form-data",
                         },
                     }
                 );
@@ -86,8 +85,8 @@ function Account() {
             }
 
             // 2️⃣ Update name, email, phone, etc.
-            const res = await axios.put(
-                `http://localhost:5050/api/user/updateUser/${user._id}`,
+            const res = await api.put(
+                `/api/user/updateUser/${user._id}`,
                 { ...formData },
                 {
                     headers: {

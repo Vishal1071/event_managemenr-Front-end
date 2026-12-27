@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import axios from "axios";
+import api from "../../config/api";
 import "./Event.css";
 import CategoryEvents from "./CategoryEvents";
 
@@ -12,7 +12,7 @@ function DynamicEventPage() {
     let active = true;
     const fetchCategory = async () => {
       try {
-        const res = await axios.get("http://localhost:5050/api/category/public");
+        const res = await api.get("/api/category/public");
         const list = res.data?.data || [];
         const match = list.find(
           (cat) => (cat.slug || "").toLowerCase() === (category || "").toLowerCase()

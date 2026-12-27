@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../config/api";
 import "./BookingList.css";
 
 function BookingList() {
@@ -17,7 +17,7 @@ function BookingList() {
         setLoading(true);
         setError("");
         const token = localStorage.getItem("accessToken");
-        const res = await axios.get("http://localhost:5050/api/booking/getAll", {
+        const res = await api.get("/api/booking/getAll", {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (active) {

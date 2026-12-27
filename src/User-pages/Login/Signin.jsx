@@ -1,6 +1,6 @@
 import './Login.css'
 import { useState } from "react";
-import axios from "axios"
+import api from "../../config/api";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from '../../Context/AuthContext';
 
@@ -14,7 +14,7 @@ function Signin() {
     e.preventDefault();
    
     try {
-      const res = await axios.post("http://localhost:5050/api/user/login",{
+      const res = await api.post("/api/user/login",{
         email,
         password,
       });
@@ -24,7 +24,7 @@ function Signin() {
       localStorage.setItem("accessToken", accessToken);
       localStorage.setItem("user", JSON.stringify(user));
 
-      axios.defaults.headers.common['Authorization'] = `Bearer ${accessToken}`;
+      api.defaults.headers.common['Authorization'] = `Bearer ${accessToken}`;
 
       // persist user object so reload can restore profile fields quickly
 

@@ -1,6 +1,6 @@
 import './Contact.css'
 import { useState } from 'react'
-import axios from 'axios'
+import api from '../../config/api'
 
 function Contact() {
 
@@ -15,7 +15,7 @@ function Contact() {
         e.preventDefault();
 
         try {
-            const res = await axios.post("http://localhost:5050/api/user/contact", user);
+            const res = await api.post("/api/user/contact", user);
             alert("📩 detail sended successfully!!");
             console.log(`countact data:`,res.data);
 

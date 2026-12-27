@@ -1,9 +1,9 @@
 import './AddGallary.css';
-import axios from 'axios';
+import api from '../../config/api';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-const GALLERY_API = "http://localhost:5050/api/gallery";
-const CATEGORY_API = "http://localhost:5050/api/category/public";
+const GALLERY_API = "/api/gallery";
+const CATEGORY_API = "/api/category/public";
 
 const INITIAL_FORM = {
   title: "",
@@ -25,7 +25,7 @@ function AddGallary() {
 
   const fetchCategories = useCallback(async () => {
     try {
-      const res = await axios.get(CATEGORY_API);
+      const res = await api.get(CATEGORY_API);
       setCategories(res.data?.data || []);
     } catch (error) {
       console.error("Failed to load categories:", error);
@@ -35,7 +35,7 @@ function AddGallary() {
   const fetchGalleries = useCallback(async () => {
     try {
       setListLoading(true);
-      const res = await axios.get(`${GALLERY_API}/getGalleries`);
+      const res = await api.get(`${GALLERY_API}/getGalleries`);
       setGalleries(res.data?.data || []);
     } catch (error) {
       setStatus({
@@ -94,10 +94,10 @@ function AddGallary() {
       setSubmitting(true);
       const isEditing = Boolean(editingId);
       const res = isEditing
-        ? await axios.put(`${GALLERY_API}/updateGallery/${editingId}`, fd, {
+        ? await api.put(`${GALLERY_API}/updateGallery/${editingId}`, fd, {
             headers: { Authorization: `Bearer ${token}` },
           })
-        : await axios.post(`${GALLERY_API}/addGallery`, fd, {
+        : await api.post(`${GALLERY_API}/addGallery`, fd, {
             headers: { Authorization: `Bearer ${token}` },
           });
 
@@ -148,7 +148,7 @@ function AddGallary() {
     }
 
     try {
-      await axios.delete(`${GALLERY_API}/deleteGallery/${id}`, {
+      await api.delete(`${GALLERY_API}/deleteGallery/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setStatus({ type: "success", message: "Gallery image deleted successfully." });

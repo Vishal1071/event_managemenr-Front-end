@@ -1,9 +1,9 @@
 import './EventPost.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import axios from 'axios';
+import api from '../../config/api';
 
-const API_BASE = "http://localhost:5050/api/event";
-const CATEGORY_API_BASE = "http://localhost:5050/api/category";
+const API_BASE = "/api/event";
+const CATEGORY_API_BASE = "/api/category";
 
 const INITIAL_FORM = {
   title: "",
@@ -42,7 +42,7 @@ function EventPost() {
     try {
       setListLoading(true);
       setListError("");
-      const res = await axios.get(`${API_BASE}/getAll`, {
+      const res = await api.get(`${API_BASE}/getAll`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setEvents(res.data?.data || []);
@@ -55,7 +55,7 @@ function EventPost() {
 
   const fetchCategories = useCallback(async () => {
     try {
-      const res = await axios.get(`${CATEGORY_API_BASE}/public`);
+      const res = await api.get(`${CATEGORY_API_BASE}/public`);
       setCategories(res.data?.data || []);
     } catch (error) {
       console.error("Failed to load categories:", error);
@@ -113,10 +113,10 @@ function EventPost() {
       setSubmitting(true);
       const isEditing = Boolean(editingId);
       const res = isEditing
-        ? await axios.put(`${API_BASE}/update/${editingId}`, fd, {
+        ? await api.put(`${API_BASE}/update/${editingId}`, fd, {
             headers: { Authorization: `Bearer ${token}` },
           })
-        : await axios.post(`${API_BASE}/create`, fd, {
+        : await api.post(`${API_BASE}/create`, fd, {
             headers: { Authorization: `Bearer ${token}` },
           });
 
@@ -174,7 +174,7 @@ function EventPost() {
     }
 
     try {
-      await axios.delete(`${API_BASE}/delete/${id}`, {
+      await api.delete(`${API_BASE}/delete/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setStatus({ type: "success", message: "Event deleted successfully." });

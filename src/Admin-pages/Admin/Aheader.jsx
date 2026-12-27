@@ -1,6 +1,6 @@
 import './AdminLayout.css';
 import { PiUserListFill } from "react-icons/pi";
-import axios from 'axios';
+import api from '../../config/api';
 import { BsPostcardHeartFill } from "react-icons/bs";
 import { BiCategory } from "react-icons/bi";
 import { MdOutlineContactPhone, MdEventAvailable } from "react-icons/md";
@@ -17,7 +17,7 @@ function Aheader() {
   const handlelogout = () => {
     localStorage.removeItem("accessToken");
     localStorage.removeItem("user");
-    delete axios.defaults.headers.common["Authorization"];
+    delete api.defaults.headers.common["Authorization"];
     setUser(null);
     navigate("/signin");
   };

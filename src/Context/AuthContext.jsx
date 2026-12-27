@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../config/api";
 import { createContext, useState, useContext, useEffect } from "react";
 import { Navigate } from "react-router-dom";
 
@@ -16,11 +16,11 @@ export const AuthProvider = ({ children }) => {
         return;
       }
 
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
       // Fetch FULL user securely from backend (role MUST come from backend)
       try {
-        const res = await axios.get("http://localhost:5050/api/user/profile");
+        const res = await api.get("/api/user/profile");
         if (res?.data?.user) {
           setUser(res.data.user);
           localStorage.setItem("user", JSON.stringify(res.data.user));
@@ -29,7 +29,7 @@ export const AuthProvider = ({ children }) => {
         console.log("Profile load failed");
         localStorage.removeItem("accessToken");
         localStorage.removeItem("user");
-        delete axios.defaults.headers.common["Authorization"];
+        delete api.defaults.headers.common["Authorization"];
         setUser(null);
       }
 

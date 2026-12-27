@@ -1,7 +1,7 @@
 import './UserLayout.css'
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../../config/api';
 import { useAuth } from '../../Context/AuthContext';
 
 const Header = () => {
@@ -15,7 +15,7 @@ const Header = () => {
         let active = true;
         const fetchCategories = async () => {
             try {
-                const res = await axios.get("http://localhost:5050/api/category/public");
+                const res = await api.get("/api/category/public");
                 if (active) {
                     setCategories(res.data?.data || []);
                 }
@@ -37,7 +37,7 @@ const Header = () => {
     const handleLogout = () => {
         localStorage.removeItem("accessToken");
         localStorage.removeItem("user");
-        delete axios.defaults.headers.common["Authorization"];
+        delete api.defaults.headers.common["Authorization"];
         setUser(null);
         navigate("/signin");
     };

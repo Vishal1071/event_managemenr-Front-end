@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../../config/api";
 import "./MyBookings.css";
 
 function MyBookings() {
@@ -17,7 +17,7 @@ function MyBookings() {
         setLoading(true);
         setError("");
         const token = localStorage.getItem("accessToken");
-        const res = await axios.get("http://localhost:5050/api/booking/myBookings", {
+        const res = await api.get("/api/booking/myBookings", {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (active) {

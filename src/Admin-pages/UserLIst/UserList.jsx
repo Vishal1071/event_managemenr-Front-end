@@ -1,5 +1,5 @@
 import './UserList.css'
-import axios from "axios"
+import api from "../../config/api"
 import { useCallback, useEffect, useState } from 'react';
 
 function UserList() {
@@ -15,7 +15,7 @@ function UserList() {
             }
 
             setError("");
-            const res = await axios.get("http://localhost:5050/api/user/getAllUser", {
+            const res = await api.get("/api/user/getAllUser", {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
@@ -39,7 +39,7 @@ function UserList() {
         try {
             const token = localStorage.getItem("accessToken");
 
-            await axios.delete(`http://localhost:5050/api/user/deleteUser/${id}`, {
+            await api.delete(`/api/user/deleteUser/${id}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             alert("User deleted successfully ✅");
