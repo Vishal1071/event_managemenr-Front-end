@@ -1,7 +1,7 @@
 import axios from "axios";
 
 // Change ONLY this URL when switching between local and deployed backend
-export const BASE_URL = "http://localhost:5050";
+export const BASE_URL = "https://event-managemenr-back-end.onrender.com";
 
 // Centralized Axios instance — automatically attaches JWT token if present
 const api = axios.create({
